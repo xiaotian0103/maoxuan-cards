@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f2e8">
+<title>现代毛选智慧卡 · 每日一抽</title>
+<meta name="description" content="竹叶山水盒装《毛选》思维小卡。每天抽一张，同一天可以随时重读。在实物图旁阅读可放大的卡面正文。">
+<link rel="stylesheet" href="style.css">
+<script defer src="cards.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="mast">
+  <a class="brand" href="#desk" aria-label="毛选智慧卡，返回抽卡桌"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>毛选智慧卡</a>
+  <nav aria-label="主导航"><button id="nav-desk" aria-current="page">抽卡桌</button><button data-catalog>卡片目录</button><button data-about>版本说明</button></nav>
+</header>
+<main id="desk">
+  <section class="desk" aria-labelledby="intro-title">
+    <div class="intro">
+      <div class="eyebrow"><span aria-hidden="true"></span><span id="edition"></span></div>
+      <h1 id="intro-title">现代毛选<br><em>智慧卡</em></h1>
+      <p id="description">每天抽一张卡，当天可随时重读。按你所在地的日期，每过零点就能抽取新卡。</p>
+      <div class="actions"><button class="primary" id="draw"><span class="stack-icon" aria-hidden="true"></span><span id="draw-label">抽取今日卡片</span></button><button class="secondary" data-catalog>查看卡目</button></div>
+    </div>
+    <div class="tableau">
+      <div class="table-top"><span>抽卡桌</span><span id="pack-size"></span></div>
+      <div class="pack">
+        <div class="back-leaf leaf-far" aria-hidden="true"></div><div class="back-leaf leaf-near" aria-hidden="true"></div>
+        <button id="cover" class="cover" aria-label="抽取今日卡片">
+          <span class="cover-border">
+            <span class="cover-kicker">现代毛选</span><span class="cover-title">智慧卡</span>
+            <img class="scene" src="assets/landscape.png" alt="" width="680" height="980">
+            <span class="cover-band"><span>实物卡组</span><span id="cover-edition"></span></span>
+          </span>
+        </button>
+      </div>
+      <div class="table-bottom"><span id="cover-hint">点击牌堆抽取</span><span id="day-label"></span></div>
+    </div>
+  </section>
+  <section class="samples" aria-labelledby="sample-label"><div class="section-head"><h2 id="sample-label">实拍卡面</h2><span>3 张</span></div><div id="samples"></div></section>
+</main>
+<dialog id="reader" aria-labelledby="reader-title">
+  <div class="modal-head"><span id="reader-context"></span><div class="reader-tools"><button id="type-size" aria-pressed="false">放大正文</button><button class="close" data-close aria-label="关闭卡片">×</button></div></div>
+  <article id="reading">
+    <div id="face-mount"></div>
+    <div class="read-copy"><p class="read-meta" id="read-meta"></p><h2 id="reader-title" tabindex="-1"></h2>
+    <p id="excerpt" class="excerpt"></p><p id="edition-note" class="reader-note"></p>
+    <details id="evidence-view" hidden><summary>对照实物上的字</summary><div id="evidence-crop"></div><a id="evidence-origin" target="_blank" rel="noopener noreferrer">查看这张实物照片</a></details>
+    <div class="source-line"><a id="reading-image" download="现代毛选智慧卡-第16张-大字排印.png" hidden>保存大字卡图</a><a id="source" target="_blank" rel="noopener noreferrer"></a></div></div>
+  </article>
+  <div class="read-actions"><button data-close="desk" class="secondary">回到抽卡桌</button></div>
+</dialog>
+<dialog id="library" aria-labelledby="library-title"><div class="modal-head"><span>毛选智慧卡</span><button class="close" data-close aria-label="关闭卡片目录">×</button></div><div class="modal-body"><h2 id="library-title">卡片目录</h2><p id="catalog-caption" class="muted"></p><div id="catalog"></div></div></dialog>
+<dialog id="about" aria-labelledby="about-title"><div class="modal-head"><span>毛选智慧卡</span><button class="close" data-close aria-label="关闭版本说明">×</button></div><div class="modal-body"><h2 id="about-title">版本说明</h2><div id="about-body"></div></div></dialog>
+<div class="sr-only" role="status" id="status"></div>
+</body>
+</html>
